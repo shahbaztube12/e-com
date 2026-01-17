@@ -3,7 +3,7 @@ const nextConfig = {
   /* config options here */
   reactCompiler: true,
   images: {
-    domains: ['tinyurl.com', 'i.dummyjson.com'],
+    domains: ['tinyurl.com', 'i.dummyjson.com', 'cdn.dummyjson.com'],
   },
 };
 

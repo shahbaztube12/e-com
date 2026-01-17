@@ -7,8 +7,19 @@ const CartContext = createContext();
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState([]);
 
-  const addToCart = (item) => {
-    setCartItems((prev) => [...prev, item]);
+  const addToCart = (item, quantity = 1) => {
+    setCartItems((prev) => {
+      const existingItem = prev.find(cartItem => cartItem.id === item.id);
+      if (existingItem) {
+        return prev.map(cartItem =>
+          cartItem.id === item.id
+            ? { ...cartItem, quantity: cartItem.quantity + quantity }
+            : cartItem
+        );
+      } else {
+        return [...prev, { ...item, quantity }];
+      }
+    });
   };
 
   const removeFromCart = (itemId) => {
@@ -17,9 +28,21 @@ export function CartProvider({ children }) {
     );
   };
 
+  const updateQuantity = (itemId, newQuantity) => {
+    if (newQuantity <= 0) {
+      removeFromCart(itemId);
+      return;
+    }
+    setCartItems((prev) =>
+      prev.map((item) =>
+        item.id === itemId ? { ...item, quantity: newQuantity } : item
+      )
+    );
+  };
+
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart }}>
-      {children} 
+    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, updateQuantity }}>
+      {children}
     </CartContext.Provider>
   );
 }
